@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VASTRA | Timeless Fashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">VASTRA<span>.</span></a>
+
+    <nav>
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#men" data-i18n="men">Men</a>
+        <a href="#women" data-i18n="women">Women</a>
+        <a href="#kids" data-i18n="kids">Children</a>
+    </nav>
+
+    <div class="nav-actions">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+        </select>
+        <button class="cart-button" onclick="openCart()">
+            <span data-i18n="bag">Bag</span> (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">THE NEW COLLECTION</p>
+        <h1 data-i18n="heroTitle">Elegance is Timeless.</h1>
+        <p data-i18n="heroText">Discover fashion that defines your personality.</p>
+        <a href="#collections" class="primary-btn" data-i18n="shopNow">SHOP NOW</a>
+    </div>
+</section>
+
+<section class="intro" id="collections">
+    <p class="eyebrow" data-i18n="introEyebrow">DISCOVER VASTRA</p>
+    <h2 data-i18n="introTitle">Style for Every Moment</h2>
+    <p data-i18n="introText">Explore our exclusive collections made for everyone.</p>
+</section>
+
+<section class="categories">
+    <a href="#men" class="category-card">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=900" alt="Men's fashion">
+        <div>
+            <h2 data-i18n="menCategory">Men's Collection</h2>
+            <span data-i18n="explore">EXPLORE</span>
+        </div>
+    </a>
+
+    <a href="#women" class="category-card">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Women's fashion">
+        <div>
+            <h2 data-i18n="womenCategory">Women's Collection</h2>
+            <span data-i18n="explore">EXPLORE</span>
+        </div>
+    </a>
+
+    <a href="#kids" class="category-card">
+        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900" alt="Children's fashion">
+        <div>
+            <h2 data-i18n="kidsCategory">Children's Collection</h2>
+            <span data-i18n="explore">EXPLORE</span>
+        </div>
+    </a>
+</section>
+
+<section class="product-section" id="men">
+    <div class="section-heading">
+        <p class="eyebrow" data-i18n="mensEdit">THE MENSWEAR EDIT</p>
+        <h2 data-i18n="menTitle">Men's Collection</h2>
+    </div>
+    <div class="product-grid" id="menProducts"></div>
+</section>
+
+<section class="product-section" id="women">
+    <div class="section-heading">
+        <p class="eyebrow" data-i18n="womensEdit">THE WOMENSWEAR EDIT</p>
+        <h2 data-i18n="womenTitle">Women's Collection</h2>
+    </div>
+    <div class="product-grid" id="womenProducts"></div>
+</section>
+
+<section class="product-section" id="kids">
+    <div class="section-heading">
+        <p class="eyebrow" data-i18n="kidsEdit">THE LITTLE STYLE EDIT</p>
+        <h2 data-i18n="kidsTitle">Children's Collection</h2>
+    </div>
+    <div class="product-grid" id="kidsProducts"></div>
+</section>
+
+<section class="newsletter">
+    <p class="eyebrow" data-i18n="newsletterEyebrow">STAY IN STYLE</p>
+    <h2 data-i18n="newsletterTitle">Join Our World</h2>
+    <p data-i18n="newsletterText">Subscribe to receive updates on new collections and exclusive offers.</p>
+    <form id="newsletterForm">
+        <input type="email" id="emailInput" placeholder="Enter your email" required data-i18n-placeholder="emailPlaceholder">
+        <button type="submit" data-i18n="subscribe">SUBSCRIBE</button>
+    </form>
+</section>
+
+<footer>
+    <a href="#" class="logo">VASTRA<span>.</span></a>
+    <p data-i18n="footerText">Fashion is an expression of who you are.</p>
+    <p>© 2026 VASTRA. <span data-i18n="rights">All rights reserved.</span></p>
+    <p><a href="admin.html" class="admin-link" data-i18n="adminLogin">Admin Dashboard</a></p>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+        <h2 data-i18n="yourBag">Your Bag</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+        <h3><span data-i18n="total">Total</span>: ₹<span id="cartTotal">0</span></h3>
+        <button class="checkout-btn" onclick="checkout()" data-i18n="checkout">PROCEED TO CHECKOUT</button>
+    </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
