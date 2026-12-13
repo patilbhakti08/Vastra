@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VASTRA | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f5f3ef;
+        }
+
+        .admin-header {
+            background: #171717;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header .logo {
+            color: white;
+        }
+
+        .admin-container {
+            padding: 45px 7%;
+        }
+
+        .admin-container h1 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .stat-card p {
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+        }
+
+        .admin-table {
+            background: white;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        .admin-table h2 {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f7f5f1;
+        }
+
+        .status {
+            color: #287b4c;
+            font-weight: bold;
+        }
+
+        .admin-btn {
+            padding: 12px 20px;
+            background: #171717;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="admin-header">
+    <a href="index.html" class="logo">VASTRA<span>.</span></a>
+    <select id="adminLanguage">
+        <option value="en">English</option>
+        <option value="mr">मराठी</option>
+    </select>
+</header>
+
+<main class="admin-container">
+    <h1 data-en="VASTRA Admin Dashboard" data-mr="VASTRA अ‍ॅडमिन डॅशबोर्ड">VASTRA Admin Dashboard</h1>
+
+    <section class="admin-stats">
+        <div class="stat-card">
+            <p data-en="Total Sales" data-mr="एकूण विक्री">Total Sales</p>
+            <h2>₹45,800</h2>
+        </div>
+
+        <div class="stat-card">
+            <p data-en="Total Orders" data-mr="एकूण ऑर्डर्स">Total Orders</p>
+            <h2>128</h2>
+        </div>
+
+        <div class="stat-card">
+            <p data-en="Total Products" data-mr="एकूण उत्पादने">Total Products</p>
+            <h2>56</h2>
+        </div>
+    </section>
+
+    <section class="admin-table">
+        <h2 data-en="Recent Orders" data-mr="अलीकडील ऑर्डर्स">Recent Orders</h2>
+
+        <button class="admin-btn" onclick="alert(document.getElementById('adminLanguage').value === 'mr' ? 'ही डेमो सुविधा आहे.' : 'This is a demo feature.')"
+            data-en="Add New Stock" data-mr="नवीन स्टॉक जोडा">Add New Stock</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-en="Order ID" data-mr="ऑर्डर क्रमांक">Order ID</th>
+                    <th data-en="Customer" data-mr="ग्राहक">Customer</th>
+                    <th data-en="Amount" data-mr="रक्कम">Amount</th>
+                    <th data-en="Status" data-mr="स्थिती">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#VS001</td>
+                    <td>Customer 1</td>
+                    <td>₹2,499</td>
+                    <td class="status" data-en="Delivered" data-mr="पोहोचवले">Delivered</td>
+                </tr>
+                <tr>
+                    <td>#VS002</td>
+                    <td>Customer 2</td>
+                    <td>₹1,999</td>
+                    <td class="status" data-en="Processing" data-mr="प्रक्रियेत">Processing</td>
+                </tr>
+                <tr>
+                    <td>#VS003</td>
+                    <td>Customer 3</td>
+                    <td>₹999</td>
+                    <td class="status" data-en="Pending" data-mr="प्रलंबित">Pending</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+const adminLanguage = document.getElementById("adminLanguage");
+const savedLanguage = localStorage.getItem("vastraLanguage") || "en";
+
+function translateAdmin(language) {
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = element.getAttribute(
+            language === "mr" ? "data-mr" : "data-en"
+        );
+    });
+
+    localStorage.setItem("vastraLanguage", language);
+}
+
+adminLanguage.value = savedLanguage;
+translateAdmin(savedLanguage);
+
+adminLanguage.addEventListener("change", function() {
+    translateAdmin(this.value);
+});
+</script>
+
+</body>
+</html>
